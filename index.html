@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小紅 · Little Red</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,700;1,9..144,900&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;700&family=Noto+Serif+TC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Liu+Jian+Mao+Cao&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --red: #C8392E;
+    --red-deep: #98261E;
+    --red-soft: #E8B5AE;
+    --cream: #FAF4EA;
+    --cream-warm: #F4EAD8;
+    --ink: #1A1410;
+    --ink-soft: #3A2F26;
+    --mustard: #D4A537;
+    --mustard-deep: #B5872A;
+    --sage: #8FA68C;
+    --paper-shadow: rgba(60, 40, 20, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.55;
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* paper grain via SVG noise */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+
+  /* ── HEADER STRIP ────────────────────────── */
+  .strip {
+    border-bottom: 1px solid rgba(26,20,16,0.18);
+    padding: 14px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    position: relative;
+    z-index: 3;
+  }
+  .strip-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .strip .mark { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--red); font-weight: 500; }
+  .strip .mark span { font-family: 'Noto Serif TC', serif; font-weight: 500; margin-left: 4px; color: var(--ink); }
+  .strip-meta { display: flex; gap: 28px; }
+  .strip-meta b { color: var(--red); font-weight: 600; }
+
+  /* ── HERO ────────────────────────── */
+  .hero {
+    position: relative;
+    padding: 64px 0 80px;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .hero-text { padding-bottom: 24px; position: relative; }
+
+  .kicker {
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 30px;
+    color: var(--red);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: 18px;
+    line-height: 1.1;
+  }
+  .kicker::after {
+    content: "";
+    display: inline-block;
+    width: 56px;
+    height: 12px;
+    margin-left: 12px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 12'><path d='M2 7 Q14 1 28 6 T54 5' stroke='%23C8392E' stroke-width='1.5' fill='none' stroke-linecap='round'/><path d='M48 1 L54 5 L48 9' stroke='%23C8392E' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat;
+    vertical-align: middle;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(72px, 11vw, 168px);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .hero h1 .meet { font-style: italic; font-weight: 400; color: var(--ink-soft); display: block; font-size: 0.42em; letter-spacing: -0.01em; line-height: 1; margin-bottom: 8px; }
+  .hero h1 .little { display: block; }
+  .hero h1 .red { color: var(--red); font-weight: 500; font-style: italic; position: relative; }
+  .hero h1 .red::after {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: 4%;
+    height: 18px;
+    background: var(--mustard);
+    opacity: 0.55;
+    z-index: -1;
+    border-radius: 3px;
+    transform: skewX(-6deg);
+  }
+
+  .hero h1 .ch {
+    position: absolute;
+    top: 6%;
+    right: -4%;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.34em;
+    -webkit-text-stroke: 1.5px var(--red);
+    color: transparent;
+    opacity: 0.45;
+    line-height: 0.9;
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: -0.02em;
+    transform: rotate(6deg);
+  }
+
+  .hero-tag {
+    margin-top: 28px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    max-width: 460px;
+  }
+  .hero-tag b { color: var(--red); font-weight: 500; font-style: normal; font-family: 'Inter', sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; vertical-align: 2px; padding: 0 6px; border: 1px solid var(--red); border-radius: 2px; margin: 0 4px; }
+
+  .hero-photo-wrap {
+    position: relative;
+    height: 720px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgba(60,40,20,0.08),
+      0 30px 60px -20px rgba(60,40,20,0.35);
+  }
+  .hero-photo {
+    position: absolute;
+    inset: -8%;
+    background-image: url("photos/IMG_7506.jpg");
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+  .hero-photo-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(26,20,16,0.25));
+    pointer-events: none;
+  }
+
+  .hero-frame-label {
+    position: absolute;
+    bottom: 18px;
+    left: 22px;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-frame-label::before { content: ""; width: 8px; height: 8px; background: var(--red); border-radius: 50%; }
+
+  .hero-frame-meta {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    z-index: 2;
+    opacity: 0.85;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--ink-soft);
+  }
+  .scroll-cue svg { display: block; margin: 4px auto 0; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* sparkle dots */
+  .sparkle { position: absolute; pointer-events: none; }
+
+  /* ── INTRO / PULL QUOTE ─────────────── */
+  .intro { padding: 100px 0 80px; position: relative; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+  }
+  .section-label::before { content: ""; width: 32px; height: 1px; background: var(--red); }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .section-title em { font-weight: 500; color: var(--red); }
+
+  .intro-body p {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+  .intro-body p:first-child::first-letter {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 84px;
+    line-height: 0.85;
+    float: left;
+    color: var(--red);
+    padding: 6px 12px 0 0;
+    margin-top: 4px;
+  }
+
+  .pullquote {
+    margin: 60px 0 40px;
+    padding: 32px 40px 32px 48px;
+    border-left: 3px solid var(--red);
+    position: relative;
+    background: var(--cream-warm);
+    border-radius: 2px;
+  }
+  .pullquote::before {
+    content: "\201C";
+    position: absolute;
+    left: 14px;
+    top: -20px;
+    font-family: 'Fraunces', serif;
+    font-size: 110px;
+    color: var(--red);
+    opacity: 0.5;
+    line-height: 1;
+    font-weight: 900;
+  }
+  .pullquote p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.3;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 14px;
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-size: 22px;
+    color: var(--red);
+  }
+
+  .three-things {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .thing {
+    border-top: 1px solid rgba(26,20,16,0.15);
+    padding-top: 14px;
+  }
+  .thing .num { font-family: 'Fraunces', serif; font-style: italic; font-size: 32px; color: var(--red); font-weight: 400; }
+  .thing h4 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; margin: 4px 0 4px; }
+  .thing p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* ── GALLERY ───────────────────── */
+  .gallery { padding: 80px 0 100px; position: relative; }
+  .gallery-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 48px; gap: 32px; flex-wrap: wrap; }
+  .gallery-head .right { font-family: 'Liu Jian Mao Cao', 'Caveat', cursive; font-size: 24px; color: var(--ink-soft); transform: rotate(-1.5deg); max-width: 320px; text-align: right; line-height: 1.4; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 60px;
+    gap: 24px;
+  }
+  .gphoto {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px var(--paper-shadow), 0 12px 24px -16px rgba(60,40,20,0.3);
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s;
+    background: #d8c9b0;
+  }
+  .gphoto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .gphoto:hover { transform: translateY(-6px) rotate(-0.3deg); box-shadow: 0 1px 2px var(--paper-shadow), 0 30px 50px -20px rgba(60,40,20,0.5); }
+  .gphoto:hover img { transform: scale(1.04); }
+
+  /* spotlight cursor */
+  .gphoto .spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(180px at var(--mx, 50%) var(--my, 50%), rgba(255,240,200,0.28), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gphoto:hover .spotlight { opacity: 1; }
+
+  .gphoto .cap {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .gphoto:hover .cap { opacity: 1; transform: translateY(0); }
+
+  /* asymmetric placement */
+  .g1 { grid-column: span 7; grid-row: span 8; }
+  .g2 { grid-column: span 5; grid-row: span 5; }
+  .g3 { grid-column: span 5; grid-row: span 7; }
+  .g4 { grid-column: span 4; grid-row: span 6; }
+  .g5 { grid-column: span 3; grid-row: span 6; }
+  .g6 { grid-column: span 5; grid-row: span 5; align-self: end; }
+  .g7 { grid-column: span 7; grid-row: span 5; align-self: end; }
+
+  .gnote {
+    grid-column: span 5;
+    grid-row: span 4;
+    padding: 24px;
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    align-self: center;
+    position: relative;
+  }
+  .gnote svg { position: absolute; }
+
+  /* ── SPECS CARD / PASSPORT ─────────── */
+  .specs { padding: 100px 0; background: var(--cream-warm); position: relative; overflow: hidden; }
+  .specs::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.16 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.6; mix-blend-mode: multiply; pointer-events: none;
+  }
+  .specs-head { text-align: center; margin-bottom: 56px; position: relative; z-index: 1; }
+  .specs-head .section-label { justify-content: center; }
+  .specs-head .section-label::before, .specs-head .section-label::after { content: ""; width: 32px; height: 1px; background: var(--red); }
+
+  .passport {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid rgba(26,20,16,0.15);
+    border-radius: 8px;
+    padding: 48px 56px 56px;
+    position: relative;
+    box-shadow: 0 2px 4px var(--paper-shadow), 0 40px 80px -30px rgba(60,40,20,0.25);
+    z-index: 1;
+  }
+  .passport::before {
+    /* perforation top */
+    content: "";
+    position: absolute;
+    top: 80px;
+    left: 0; right: 0;
+    border-top: 1px dashed rgba(26,20,16,0.25);
+  }
+
+  .passport-head { display: flex; justify-content: space-between; align-items: start; gap: 32px; margin-bottom: 36px; }
+  .passport-id {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .passport h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 56px;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .passport h3 b { font-style: normal; font-weight: 500; color: var(--red); }
+  .passport h3 small {
+    display: block;
+    font-family: 'Noto Serif TC', serif;
+    font-style: normal;
+    font-size: 36px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .passport-stamp {
+    width: 130px;
+    height: 130px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    color: var(--red);
+    font-family: 'Fraunces', serif;
+    flex-shrink: 0;
+    position: relative;
+    opacity: 0.85;
+  }
+  .passport-stamp::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+  }
+  .passport-stamp .top { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .passport-stamp .big { font-style: italic; font-size: 32px; line-height: 1; margin: 4px 0; font-weight: 500; }
+  .passport-stamp .yr { font-size: 11px; letter-spacing: 0.15em; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 56px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dotted rgba(26,20,16,0.25);
+    align-items: baseline;
+  }
+  .spec-row .k { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); flex-shrink: 0; }
+  .spec-row .v { font-family: 'Fraunces', serif; font-size: 18px; color: var(--ink); text-align: right; font-weight: 400; }
+  .spec-row .v em { font-style: italic; color: var(--red); font-weight: 500; }
+
+  .passport-foot {
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(26,20,16,0.15);
+  }
+  .barcode {
+    flex: 1;
+    height: 36px;
+    background: repeating-linear-gradient(90deg,
+      var(--ink) 0 1px, transparent 1px 3px,
+      var(--ink) 3px 4px, transparent 4px 7px,
+      var(--ink) 7px 9px, transparent 9px 11px,
+      var(--ink) 11px 12px, transparent 12px 16px);
+    opacity: 0.75;
+  }
+  .signed {
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 30px;
+    color: var(--red);
+    transform: rotate(-3deg);
+  }
+
+  /* margin doodles */
+  .passport .doodle { position: absolute; pointer-events: none; opacity: 0.7; }
+
+  /* ── STORIES (POLAROIDS) ─────────────── */
+  .stories { padding: 100px 0 120px; position: relative; }
+  .stories-head { text-align: center; margin-bottom: 80px; }
+  .stories-head .section-label { justify-content: center; }
+  .stories-head .section-label::before, .stories-head .section-label::after { content: ""; width: 32px; height: 1px; background: var(--red); }
+
+  .corkboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .polaroid {
+    background: var(--cream);
+    padding: 14px 14px 60px;
+    box-shadow: 0 2px 4px var(--paper-shadow), 0 24px 48px -20px rgba(60,40,20,0.4);
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s;
+    position: relative;
+    border: 1px solid rgba(26,20,16,0.06);
+  }
+  .polaroid:nth-child(1) { transform: rotate(-3deg); margin-top: 20px; }
+  .polaroid:nth-child(2) { transform: rotate(1.5deg); margin-top: -10px; z-index: 2; }
+  .polaroid:nth-child(3) { transform: rotate(-1.2deg); margin-top: 30px; }
+  .polaroid:hover { transform: rotate(0) translateY(-8px); z-index: 5; box-shadow: 0 2px 4px var(--paper-shadow), 0 40px 70px -20px rgba(60,40,20,0.55); }
+
+  .polaroid::before {
+    /* tape */
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 90px;
+    height: 26px;
+    background: rgba(212, 165, 55, 0.35);
+    border-left: 1px dashed rgba(212, 165, 55, 0.6);
+    border-right: 1px dashed rgba(212, 165, 55, 0.6);
+    backdrop-filter: blur(1px);
+  }
+  .polaroid:nth-child(2)::before { background: rgba(200, 57, 46, 0.25); transform: translateX(-50%) rotate(3deg); }
+
+  .polaroid .pic {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #cdb89b;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .polaroid .pic img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.95) contrast(1.02); }
+
+  .polaroid .meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .polaroid .meta b { color: var(--red); font-weight: 600; }
+  .polaroid h4 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .polaroid p {
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ── NUMBERS STRIP ─────────────── */
+  .numbers {
+    background: var(--red);
+    color: var(--cream);
+    padding: 56px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .numbers::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .numbers-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; position: relative; z-index: 1; }
+  .num-cell { text-align: center; }
+  .num-cell .big { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 84px; line-height: 1; letter-spacing: -0.03em; }
+  .num-cell .lbl { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 8px; opacity: 0.85; }
+  .num-cell .lbl b { font-weight: 600; }
+
+  /* ── FOOTER ─────────────── */
+  footer { padding: 100px 0 60px; text-align: center; position: relative; }
+  .signoff {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .signoff em { color: var(--red); font-weight: 500; }
+  .signature {
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 40px;
+    color: var(--red);
+    transform: rotate(-3deg);
+    display: inline-block;
+    margin-bottom: 32px;
+  }
+  .footer-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-meta span::before { content: "•"; margin-right: 24px; color: var(--red); }
+  .footer-meta span:first-child::before { content: ""; margin: 0; }
+
+  /* ── EASTER EGG MOTO ─────────── */
+  .moto-corner {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    cursor: pointer;
+    width: 56px;
+    height: 56px;
+    background: var(--cream);
+    border: 1px solid rgba(26,20,16,0.18);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(60,40,20,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+  .moto-corner:hover { transform: scale(1.08) rotate(-8deg); }
+  .moto-corner::after {
+    content: "點我 →";
+    position: absolute;
+    right: 64px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Liu Jian Mao Cao', 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--red);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .moto-corner:hover::after { opacity: 1; }
+
+  .moto-flying {
+    position: fixed;
+    bottom: 60px;
+    left: -120px;
+    width: 100px;
+    height: auto;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .moto-flying.go {
+    animation: putter 5s cubic-bezier(.4,0,.6,1) forwards;
+  }
+  @keyframes putter {
+    0% { left: -120px; opacity: 0; transform: translateY(0) rotate(0); }
+    8% { opacity: 1; }
+    20% { transform: translateY(-2px) rotate(-1deg); }
+    40% { transform: translateY(2px) rotate(1deg); }
+    60% { transform: translateY(-1px) rotate(-0.5deg); }
+    80% { transform: translateY(2px) rotate(0.5deg); }
+    95% { opacity: 1; }
+    100% { left: calc(100vw + 80px); opacity: 0; transform: translateY(0) rotate(0); }
+  }
+
+  .puff {
+    position: fixed;
+    bottom: 70px;
+    width: 18px;
+    height: 18px;
+    background: rgba(180, 180, 180, 0.7);
+    border-radius: 50%;
+    z-index: 99;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(2px);
+  }
+
+  /* ── FADE-IN ───────── */
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade.in { opacity: 1; transform: none; }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-photo-wrap { height: 480px; order: -1; }
+    .hero h1 { font-size: 80px; }
+    .hero h1 .ch { font-size: 0.65em; right: -2%; top: -8%; }
+    .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+    .section-title { font-size: 44px; }
+    .three-things { grid-template-columns: 1fr; }
+    .gallery-grid { display: flex; flex-direction: column; }
+    .gallery-grid > * { height: auto !important; min-height: 240px; }
+    .gnote { min-height: auto !important; padding: 8px 0; }
+    .passport { padding: 32px 24px; }
+    .passport h3 { font-size: 40px; }
+    .passport-head { flex-direction: column; }
+    .passport-stamp { align-self: flex-end; }
+    .specs-grid { grid-template-columns: 1fr; gap: 0; }
+    .corkboard { grid-template-columns: 1fr; gap: 32px; }
+    .polaroid { transform: none !important; margin: 0 !important; }
+    .polaroid:hover { transform: translateY(-6px) !important; }
+    .numbers-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+    .num-cell .big { font-size: 64px; }
+    .signoff { font-size: 32px; }
+    .strip-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable hand-drawn doodle SVGs as inline-defined symbols for re-use -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sparkle" viewBox="0 0 24 24">
+      <path d="M12 2 L13.5 10.5 L22 12 L13.5 13.5 L12 22 L10.5 13.5 L2 12 L10.5 10.5 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 22">
+      <path d="M12 20 C5 14 1 10 1 6.5 C1 3 4 1 7 1 C9 1 11 2 12 4 C13 2 15 1 17 1 C20 1 23 3 23 6.5 C23 10 19 14 12 20 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 80 28">
+      <path d="M2 20 Q22 4 44 14 T78 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M70 4 L78 10 L70 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="moto" viewBox="0 0 100 60">
+      <!-- hand-drawn scooter silhouette -->
+      <circle cx="22" cy="46" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="22" cy="46" r="3" fill="currentColor"/>
+      <circle cx="78" cy="46" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="78" cy="46" r="3" fill="currentColor"/>
+      <path d="M22 46 L34 46 L40 30 L62 30 L70 22 L78 22 L84 28 L78 46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M40 30 L48 18 L60 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M62 30 L68 30 L74 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- seat -->
+      <path d="M44 30 L62 30 L60 26 L46 26 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="star4" viewBox="0 0 16 16">
+      <path d="M8 0 L9.5 6.5 L16 8 L9.5 9.5 L8 16 L6.5 9.5 L0 8 L6.5 6.5 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="squiggle" viewBox="0 0 60 12">
+      <path d="M2 6 Q9 1 16 6 T30 6 T44 6 T58 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- HEADER STRIP -->
+<header class="strip">
+  <div class="wrap strip-row">
+    <div class="mark">小紅 <span>· Little Red</span></div>
+    <div class="strip-meta">
+      <span>915 · GBR</span>
+      <span>2009 起</span>
+    </div>
+    <div style="font-family: 'Liu Jian Mao Cao', 'Caveat', cursive; color: var(--red); font-size: 22px; transform: rotate(-2deg);">Ann &amp; Victor</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="kicker">她跟了我們十六年 —</span>
+      <h1>
+        <span class="meet">這是,</span>
+        <span class="little">小</span>
+        <span class="red">紅。</span>
+        <span class="ch" aria-hidden="true">Little Red</span>
+      </h1>
+      <p class="hero-tag">
+        一台 SYM、兩頂安全帽。
+        她載我們去上班、上市場、去 <b>戶政事務所</b> 領結婚證,
+        也跟著我們環島一趟。現在還是我們家的車。
+      </p>
+
+      <!-- floating sparkle -->
+      <svg class="sparkle" style="top: -10px; right: 30%; width: 28px; color: var(--mustard);" aria-hidden="true">
+        <use href="#sparkle"/>
+      </svg>
+      <svg class="sparkle" style="bottom: 80px; left: -8px; width: 18px; color: var(--red);" aria-hidden="true">
+        <use href="#star4"/>
+      </svg>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="hero-photo" id="heroPhoto"></div>
+      <div class="hero-frame-label">宜蘭 · 綠色隧道</div>
+      <div class="hero-frame-meta">某個周末下午</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    繼續往下 <br>
+    <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+      <path d="M7 1 V19 M1 13 L7 19 L13 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap intro-grid fade">
+    <div>
+      <div class="section-label">一</div>
+      <h2 class="section-title">關於<em>小紅</em>。</h2>
+      <svg style="margin-top: 24px; width: 80px; color: var(--mustard);" viewBox="0 0 80 28"><use href="#arrow"/></svg>
+    </div>
+
+    <div class="intro-body">
+      <p>
+        2009 年買的。那時候刚到台北上班,需要一台代步。車行在巿山,老闆推薉這台 SYM,說老人家騎也騎得動。我們試騎了一圏,騎回來就付了錢。
+      </p>
+      <p>
+        叫<em>小紅</em>是因為她是紅色的,就這麼簡單。不是那種鮮豔的紅,是有點偼櫻桃、偼豆沙的那種。她現在車齡比我們的婚姻還長。
+      </p>
+
+      <div class="pullquote">
+        <p>她只要車鑰一轉,就会帶我們去該去的地方。你其實不能要求一台車比這個更多了。</p>
+        <cite>— Victor</cite>
+      </div>
+
+      <div class="three-things">
+        <div class="thing">
+          <div class="num">01</div>
+          <h4>環島一次</h4>
+          <p>2014 夏天,九天、一台 125、兩個安全帽。先走西部、再轉東部。</p>
+        </div>
+        <div class="thing">
+          <div class="num">02</div>
+          <h4>出過一次車禍</h4>
+          <p>2019 在三重路口。兩人都沒事,她也還能騎。</p>
+        </div>
+        <div class="thing">
+          <div class="num">03</div>
+          <h4>領過一張結婚證</h4>
+          <p>2017,騎去戶政,騎回來,多了一個姓。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="wrap fade">
+    <div class="gallery-head">
+      <div>
+        <div class="section-label">二</div>
+        <h2 class="section-title">陽這幾年的照片。</h2>
+      </div>
+      <div class="right">
+        手機裡翻出來的 <br>
+        一些。有些其實忘了是在哪裡拍的。
+        <svg style="display:block; margin: 6px 0 0 auto; width: 60px; color: var(--red);" viewBox="0 0 60 12"><use href="#squiggle"/></svg>
+      </div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gphoto g1">
+        <img src="photos/IMG_6838.jpg" alt="小紅停在山路邊">
+        <div class="spotlight"></div>
+        <div class="cap">蘇花公路上。忘了是哪一個彎。</div>
+      </div>
+      <div class="gphoto g2">
+        <img src="photos/IMG_7503.jpg" alt="稻田邊的小紅">
+        <div class="spotlight"></div>
+        <div class="cap">台中,去上市場的路上。</div>
+      </div>
+      <div class="gphoto g3">
+        <img src="photos/IMG_7573.jpg" alt="車行裡的小紅">
+        <div class="spotlight"></div>
+        <div class="cap">巿山老闆那邊。換機油。</div>
+      </div>
+
+      <div class="gnote">
+        那次環島騎了<br>
+        <span style="font-family:'Fraunces',serif; font-style:italic; font-size:64px; color:var(--red); line-height:0.9; display:block; margin: 6px 0;">9 天</span>
+        全程 125cc。
+        <svg style="bottom: -8px; right: 0; width: 70px; color: var(--mustard);" viewBox="0 0 80 28"><use href="#arrow"/></svg>
+      </div>
+
+      <div class="gphoto g4">
+        <img src="photos/IMG_7780.jpg" alt="南部海邊的小紅">
+        <div class="spotlight"></div>
+        <div class="cap">垾丁。下了車去吃冰。</div>
+      </div>
+      <div class="gphoto g5">
+        <img src="photos/P5290076.jpg" alt="稻田、藍天">
+        <div class="spotlight"></div>
+        <div class="cap">台東某個休息站。</div>
+      </div>
+
+      <div class="gphoto g6">
+        <img src="photos/P5290073.jpg" alt="Victor 站在小紅旁">
+        <div class="spotlight"></div>
+        <div class="cap">Victor。長得還可以。</div>
+      </div>
+      <div class="gphoto g7">
+        <img src="photos/P5290076.jpg" alt="稻田與遠山">
+        <div class="spotlight"></div>
+        <div class="cap">這個角度拍了三張,只選了這一張。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS / PASSPORT -->
+<section class="specs">
+  <div class="wrap fade">
+    <div class="specs-head">
+      <div class="section-label">三</div>
+      <h2 class="section-title">規格。</h2>
+      <p style="font-family:'Liu Jian Mao Cao','Caveat', cursive; font-size: 24px; color: var(--ink-soft); margin-top: 14px; transform: rotate(-1deg); display: inline-block;">—— 能記得的都寫上來了</p>
+    </div>
+
+    <div class="passport">
+      <!-- decorative doodles in margins -->
+      <svg class="doodle" style="top: 24px; right: 32px; width: 42px; color: var(--red);" aria-hidden="true"><use href="#heart"/></svg>
+      <svg class="doodle" style="bottom: 80px; left: -18px; width: 90px; color: var(--mustard); transform: rotate(-15deg);" viewBox="0 0 80 28"><use href="#arrow"/></svg>
+      <svg class="doodle" style="top: 200px; right: -10px; width: 22px; color: var(--mustard);" aria-hidden="true"><use href="#sparkle"/></svg>
+      <svg class="doodle" style="bottom: 32px; right: 60px; width: 14px; color: var(--red);" aria-hidden="true"><use href="#star4"/></svg>
+
+      <div class="passport-head">
+        <div>
+          <div class="passport-id">何家車牌 · 2009 / 06 起</div>
+          <h3>Little <b>Red</b><small>小紅 · 何家的機車</small></h3>
+        </div>
+        <div class="passport-stamp">
+          <div class="top">車 主</div>
+          <div class="big">Ann &amp; V.</div>
+          <div class="yr">2009 起</div>
+        </div>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-row"><span class="k">廠 牌</span><span class="v">SYM 三陽</span></div>
+        <div class="spec-row"><span class="k">型 號</span><span class="v"><em>GR 125</em></span></div>
+        <div class="spec-row"><span class="k">年 份</span><span class="v">2009</span></div>
+        <div class="spec-row"><span class="k">車 牌</span><span class="v"><em>915 · GBR</em></span></div>
+        <div class="spec-row"><span class="k">顏 色</span><span class="v">紅</span></div>
+        <div class="spec-row"><span class="k">里 程</span><span class="v">約 38,400 公里</span></div>
+        <div class="spec-row"><span class="k">油 耗</span><span class="v">約 45 km/L</span></div>
+        <div class="spec-row"><span class="k">輪 胎</span><span class="v">換過四次</span></div>
+        <div class="spec-row"><span class="k">電 瓶</span><span class="v">換過三次</span></div>
+        <div class="spec-row"><span class="k">內 裝</span><span class="v">他帴上貼了底片</span></div>
+        <div class="spec-row"><span class="k">怪 癖</span><span class="v">手把會微微偏左</span></div>
+        <div class="spec-row"><span class="k">今 年</span><span class="v"><em>退休了</em></span></div>
+      </div>
+
+      <div class="passport-foot">
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="signed">—— 何家</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS STRIP -->
+<section class="numbers">
+  <div class="wrap numbers-grid fade">
+    <div class="num-cell"><div class="big">16</div><div class="lbl">年</div></div>
+    <div class="num-cell"><div class="big">38,400</div><div class="lbl">公里 · 上下</div></div>
+    <div class="num-cell"><div class="big">1</div><div class="lbl">場婚禮</div></div>
+    <div class="num-cell"><div class="big">1</div><div class="lbl">次環島</div></div>
+    <div class="num-cell"><div class="big">1</div><div class="lbl">次車禍</div></div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories">
+  <div class="wrap fade">
+    <div class="stories-head">
+      <div class="section-label">四</div>
+      <h2 class="section-title">三趟記得的路。</h2>
+      <p style="font-family:'Liu Jian Mao Cao','Caveat', cursive; font-size: 24px; color: var(--ink-soft); margin-top: 12px;">—— 其他多半忘了</p>
+    </div>
+
+    <div class="corkboard">
+      <article class="polaroid">
+        <div class="pic"><img src="photos/P5290069.jpg" alt="Ann 在小紅旁邊"></div>
+        <div class="meta"><span>01</span><span><b>2014 · 夏</b></span></div>
+        <h4>環島。</h4>
+        <p>9 天、一台 125、兩個安全帽。先走西部。第三天騎到枫港時下雨,我們躲在加油站下面吃了個包子。</p>
+      </article>
+
+      <article class="polaroid">
+        <div class="pic"><img src="photos/P5290077.jpg" alt="Victor 與小紅"></div>
+        <div class="meta"><span>02</span><span><b>2017 · 秋</b></span></div>
+        <h4>領結婚證。</h4>
+        <p>那天下雨。本來該叫計程車,結果還是騎了小紅去。出來的時候,雨停了一半。</p>
+      </article>
+
+      <article class="polaroid">
+        <div class="pic"><img src="photos/P5290071.jpg" alt="Victor 檢查小紅"></div>
+        <div class="meta"><span>03</span><span><b>2019 · 春</b></span></div>
+        <h4>車禍那次。</h4>
+        <p>三重路口轉彎,變光。后面一台車沒看到,我們背港下來。送到高記,檢查都沒事,縫了三針。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap fade">
+    <p class="signoff">她要休息了。</p>
+    <div class="signature" style="font-family:'Liu Jian Mao Cao','Caveat',cursive;">—— Ann &amp; Victor</div>
+    <svg style="display:block; margin: 0 auto 20px; width: 80px; color: var(--mustard);" viewBox="0 0 80 28"><use href="#arrow"/></svg>
+    <div class="footer-meta">
+      <span>2009 / 06 買的</span>
+      <span>上次保養 · 2025 / 03</span>
+      <span>還在騎</span>
+    </div>
+    <div style="margin-top: 36px; font-family:'Noto Serif TC', serif; font-size: 14px; color: var(--ink-soft); letter-spacing: 0.3em;">
+      小 · 紅
+    </div>
+  </div>
+</footer>
+
+<!-- EASTER EGG -->
+<button class="moto-corner" id="motoBtn" aria-label="讓小紅噗噗噗地騎過畫面">
+  <svg width="36" height="22" viewBox="0 0 100 60" style="color: var(--red);"><use href="#moto"/></svg>
+</button>
+
+<svg class="moto-flying" id="motoFly" viewBox="0 0 100 60" style="color: var(--red);" aria-hidden="true">
+  <use href="#moto"/>
+</svg>
+
+<script>
+  // Hero parallax + slow zoom
+  const heroPhoto = document.getElementById('heroPhoto');
+  let scrollY = 0, ticking = false;
+  function updateHero() {
+    const t = Math.max(0, Math.min(1, scrollY / 800));
+    heroPhoto.style.transform = `translateY(${scrollY * 0.18}px) scale(${1 + t * 0.06})`;
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    scrollY = window.scrollY;
+    if (!ticking) { requestAnimationFrame(updateHero); ticking = true; }
+  }, { passive: true });
+
+  // Fade-in on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // Cursor spotlight on gallery
+  document.querySelectorAll('.gphoto').forEach(el => {
+    el.addEventListener('mousemove', (ev) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
+      el.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  // Easter egg — moto putters across
+  const moto = document.getElementById('motoFly');
+  const motoBtn = document.getElementById('motoBtn');
+  motoBtn.addEventListener('click', () => {
+    if (moto.classList.contains('go')) return;
+    moto.classList.add('go');
+    // exhaust puffs
+    let n = 0;
+    const puffInt = setInterval(() => {
+      const m = moto.getBoundingClientRect();
+      if (!m.width || m.left > window.innerWidth) { clearInterval(puffInt); return; }
+      const puff = document.createElement('div');
+      puff.className = 'puff';
+      puff.style.left = (m.left - 6) + 'px';
+      puff.style.bottom = (window.innerHeight - m.bottom + 14) + 'px';
+      document.body.appendChild(puff);
+      const startTime = performance.now();
+      const duration = 1200;
+      const sx = (Math.random() - 0.5) * 30;
+      function animPuff(now) {
+        const k = Math.min(1, (now - startTime) / duration);
+        puff.style.opacity = (1 - k) * 0.7;
+        puff.style.transform = `translate(${sx * k}px, ${-30 * k}px) scale(${1 + k * 1.6})`;
+        if (k < 1) requestAnimationFrame(animPuff); else puff.remove();
+      }
+      requestAnimationFrame(animPuff);
+      n++;
+    }, 180);
+    setTimeout(() => moto.classList.remove('go'), 5100);
+  });
+</script>
+
+</body>
+</html>
